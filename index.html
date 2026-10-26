@@ -326,7 +326,7 @@
       short: {
         id: 'short',
         name: 'Short workout',
-        subtitle: '7 lifts + warm-up',
+        subtitle: '8 lifts + warm-up',
         exercises: [
           { id: 'warmup', muscle: 'Warm-up', name: 'Warm-up', type: 'warmup', detail: '5 min light cardio + 1-2 light warm-up sets of bench', duration: 300 },
           { id: 'bench', muscle: 'Chest', name: 'Bench', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
@@ -335,7 +335,8 @@
           { id: 'overhead-press', muscle: 'Shoulders', name: 'Overhead Press', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
           { id: 'leg-press', muscle: 'Legs', name: 'Leg Press', sets: 3, repMin: 8, repMax: 12, restMin: 120, restMax: 120 },
           { id: 'romanian-deadlift', muscle: 'Legs', name: 'Romanian Deadlift', sets: 3, repMin: 8, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 3, repMin: 8, repMax: 12, restMin: 60, restMax: 90 }
+          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 3, repMin: 8, repMax: 12, restMin: 60, restMax: 90 },
+          { id: 'machine-crunch', muscle: 'Abs', name: 'Machine Crunch', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 60 }
         ]
       },
       full: {
@@ -379,7 +380,7 @@
       'lat-pulldown': 'controlled return, no swinging',
       'overhead-press': 'ribs down, no lower-back arch',
       'leg-press': 'lower back stays on the pad',
-      'romanian-deadlift': 'neutral spine',
+      'romanian-deadlift': 'neutral spine, dumbbells close to your legs',
       'ez-curl': 'no swinging',
       'skullcrusher': 'slow and controlled near your head',
       'reverse-ez-curl': 'no swinging',
@@ -413,7 +414,7 @@
         rep: ['Change depth slightly each rep', 'Change the pause at the bottom each rep (0–2 s)', 'Shift pressure heels ↔ midfoot each rep', 'Change lowering speed each rep (1–4 s)']
       },
       'romanian-deadlift': {
-        set: ['Wider stance', 'Narrower stance', 'Staggered (kickstand) stance', 'Wider grip'],
+        set: ['Wider stance', 'Narrower stance', 'Staggered (kickstand) stance', 'Dumbbells at your sides (palms in)'],
         rep: ['Change hinge depth slightly each rep', 'Change knee bend slightly each rep', 'Change lowering speed each rep (2–4 s)', 'Pause just below the knee on some reps']
       },
       'leg-extension': {
@@ -482,6 +483,7 @@
     });
 
     let state = loadState();
+    const autoSavedOnLoad = closeStaleWorkout();
     let view = state.activeSession ? { name: 'session' } : { name: 'home' };
     let timerInterval = null;
     let warmupInterval = null;
@@ -666,12 +668,26 @@
         .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
     }
 
+    // Dumbbell RDL is logged as the total of both dumbbells, so the next pair up is +10 lb.
+    const WEIGHT_STEP = { 'romanian-deadlift': 10 };
+
+    // About 3.5% heavier, in 2.5 lb steps (e.g. bench 140 → 145, overhead press 90 → 92.5, leg press 275 → 285).
+    function nextWeight(exerciseId, weight) {
+      if (WEIGHT_STEP[exerciseId]) return weight + WEIGHT_STEP[exerciseId];
+      return weight + Math.max(2.5, Math.round((weight * 0.035) / 2.5) * 2.5);
+    }
+
+    // Double progression: same rep range; go up once the standard set reaches the top of it.
     function standardTarget(exercise) {
       const latest = getStandardHistory(exercise.id)[0];
       if (!latest) return null;
-      const { weight, reps } = latest.set;
-      if (Number(reps) >= exercise.repMax) return `Last time: ${weight} lb × ${reps}, the top of your range. Add a little weight.`;
-      return `Last time: ${weight} lb × ${reps}. Aim for ${weight} lb × ${Math.max(Number(reps) + 1, exercise.repMin)}.`;
+      const weight = Number(latest.set.weight);
+      const reps = Number(latest.set.reps);
+      if (reps >= exercise.repMax) {
+        const next = nextWeight(exercise.id, weight);
+        return { weight: next, text: `Last time: ${weight} lb × ${reps}, the top of your range. Go up to ${next} lb and do as many clean reps as you can, stopping 1–2 short of failure.` };
+      }
+      return { weight, text: `Last time: ${weight} lb × ${reps}. Stay at ${weight} lb and aim for at least ${Math.max(reps + 1, exercise.repMin)} reps.` };
     }
 
     function renderTag(set) {
@@ -847,7 +863,9 @@
             </div>
 
             <div class="sticky-action">
-              <button class="primary" id="startWorkout" ${selected.size ? '' : 'disabled'}>Start selected workout</button>
+              ${state.activeSession
+                ? `<button class="primary" id="resumeWorkout">Resume today's workout</button>`
+                : `<button class="primary" id="startWorkout" ${selected.size ? '' : 'disabled'}>Start selected workout</button>`}
             </div>
 
             ${recent.length ? `
@@ -917,7 +935,9 @@
             </div>
 
             <div class="spacer-16"></div>
-            <button class="secondary" id="backToPlan">Save and exit workout</button>
+            <button class="primary" id="finishWorkout">Finish workout</button>
+            <div class="spacer-8"></div>
+            <button class="secondary" id="backToPlan">Exit, keep workout open</button>
           </div>
         </section>
       `;
@@ -1042,10 +1062,9 @@
       const showToggle = differentialOn() && !!VARIATIONS[exercise.id];
       const priorCurrent = log.sets[log.sets.length - 1];
       const priorLastWorkout = last?.log?.sets?.[nextSet - 1] || last?.log?.sets?.[last.log.sets.length - 1];
-      const lastStandard = type === 'standard' && nextSet === 1 && anchor ? getStandardHistory(exercise.id)[0]?.set : null;
-      const quickWeight = lastStandard?.weight ?? priorCurrent?.weight ?? priorLastWorkout?.weight;
+      const target = anchor && type === 'standard' && nextSet === 1 ? standardTarget(exercise) : null;
+      const quickWeight = target?.weight ?? priorCurrent?.weight ?? priorLastWorkout?.weight;
       const kept = draft && draft.exerciseId === exercise.id && draft.setNumber === nextSet ? draft : null;
-      const target = anchor && type === 'standard' ? standardTarget(exercise) : null;
 
       return `
         <div class="card set-card">
@@ -1075,7 +1094,7 @@
             ` : (showToggle || anchor) ? `
               <div class="standard-note">
                 <strong>${anchor && nextSet === 1 ? 'Standard technique: this is your progress set' : 'Standard technique'}</strong>
-                <span class="muted">${target ? escapeHtml(target) : (anchor && nextSet === 1 ? 'Do it your usual way so it stays comparable week to week.' : 'Your usual way of doing the lift.')}</span>
+                <span class="muted">${target ? escapeHtml(target.text) : (anchor && nextSet === 1 ? 'Do it your usual way so it stays comparable week to week.' : 'Your usual way of doing the lift.')}</span>
               </div>
             ` : ''}
 
@@ -1323,6 +1342,8 @@
         toast('Starting fresh. You can copy history later in settings.');
       });
       document.getElementById('startWorkout')?.addEventListener('click', startWorkout);
+      document.getElementById('resumeWorkout')?.addEventListener('click', () => { view = { name: 'session' }; render(); });
+      document.getElementById('finishWorkout')?.addEventListener('click', finishWorkoutNow);
       document.querySelectorAll('[data-open-exercise]').forEach(button => button.addEventListener('click', () => {
         draft = null;
         view = { name: 'exercise', exerciseId: button.dataset.openExercise };
@@ -1398,6 +1419,7 @@
       const routineId = state.preferredRoutine;
       const selected = selectedExercisesForRoutine(routineId);
       if (!selected.length) return;
+      if (state.activeSession && sessionHasProgress(state.activeSession)) archiveSession(state.activeSession, lastActivityIso(state.activeSession));
       const exercises = {};
       selected.forEach(exercise => {
         exercises[exercise.id] = { exerciseId: exercise.id, sets: [], completed: false, restEnd: null, restDuration: null, warmupEnd: null, pending: null };
@@ -1419,12 +1441,12 @@
       return routines[routineId].exercises.filter(e => chosen.has(e.id));
     }
 
-    function commitExerciseHistory(exerciseId, log) {
-      if (!log?.sets?.length || !state.activeSession) return;
+    function commitExerciseHistory(exerciseId, log, sessionId = state.activeSession?.id) {
+      if (!log?.sets?.length || !sessionId) return;
       state.exerciseHistory = state.exerciseHistory || {};
       const entries = state.exerciseHistory[exerciseId] || [];
       const snapshot = {
-        sourceSessionId: state.activeSession.id,
+        sourceSessionId: sessionId,
         completedAt: log.completedAt || new Date().toISOString(),
         sets: log.sets.map(set => ({ ...set }))
       };
@@ -1571,13 +1593,77 @@
         render();
         return;
       }
-      session.completedAt = new Date().toISOString();
+      archiveSession(session);
+      view = { name: 'complete', session };
+      render();
+    }
+
+    // ---------- Finishing workouts that have skipped exercises ----------
+
+    function sessionHasProgress(session) {
+      return Object.entries(session?.exercises || {}).some(([id, log]) => id !== 'warmup' && (log.completed || log.sets?.length));
+    }
+
+    function lastActivityIso(session) {
+      const times = Object.values(session.exercises || {})
+        .flatMap(log => (log.sets || []).map(set => set.completedAt))
+        .concat(session.startedAt)
+        .filter(Boolean)
+        .map(value => new Date(value).getTime());
+      return new Date(Math.max(...times)).toISOString();
+    }
+
+    // Saves the workout to history. Exercises with at least one set count as done; ones with none are skipped.
+    function archiveSession(session, completedAt = new Date().toISOString()) {
+      Object.entries(session.exercises || {}).forEach(([id, log]) => {
+        if (!log.completed && log.sets?.length) {
+          log.completed = true;
+          log.completedAt = log.sets[log.sets.length - 1].completedAt || completedAt;
+          commitExerciseHistory(id, log, session.id);
+        }
+        log.restEnd = null;
+        log.restDuration = null;
+        log.pending = null;
+      });
+      session.completedAt = completedAt;
       state.sessions.push(session);
       if (state.sessions.length > 100) state.sessions = state.sessions.slice(-100);
       state.activeSession = null;
       saveState();
+      return session;
+    }
+
+    function finishWorkoutNow() {
+      const session = state.activeSession;
+      if (!session) return;
+      if (!sessionHasProgress(session)) {
+        if (!confirm('No sets recorded yet. Discard this workout?')) return;
+        state.activeSession = null;
+        saveState();
+        view = { name: 'home' };
+        render();
+        return;
+      }
+      const skipped = session.selectedExerciseIds.filter(id => !session.exercises[id]?.completed && !session.exercises[id]?.sets?.length).length;
+      if (skipped && !confirm(`Finish now? ${skipped} exercise${skipped === 1 ? '' : 's'} with no sets will be skipped.`)) return;
+      releaseWakeLock();
+      archiveSession(session);
       view = { name: 'complete', session };
       render();
+    }
+
+    // A workout left open for 12+ hours is saved automatically, so the next visit starts fresh.
+    function closeStaleWorkout() {
+      const session = state.activeSession;
+      if (!session) return null;
+      const last = lastActivityIso(session);
+      if (Date.now() - new Date(last).getTime() < 12 * 60 * 60 * 1000) return null;
+      if (!sessionHasProgress(session)) {
+        state.activeSession = null;
+        saveState();
+        return null;
+      }
+      return archiveSession(session, last);
     }
 
     function resumeTimersIfNeeded() {
@@ -1736,6 +1822,7 @@
           if (imported.version !== 1 || !Array.isArray(imported.sessions)) throw new Error('Invalid backup');
           // Backups from the original tracker work too; they just have no differential settings yet.
           state = normalizeState({ ...imported, originalImportDecided: true });
+          closeStaleWorkout();
           saveState();
           closeSettings();
           view = state.activeSession ? { name: 'session' } : { name: 'home' };
@@ -1770,7 +1857,12 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) {
         document.title = 'Gym Tracker DL';
-        if (view.name === 'exercise') render();
+        const saved = closeStaleWorkout();
+        if (saved) {
+          view = { name: 'home' };
+          render();
+          toast(`Saved your unfinished workout from ${formatShortDate(saved.completedAt)}`);
+        } else if (view.name === 'exercise') render();
       }
     });
 
@@ -1781,6 +1873,7 @@
     }
 
     render();
+    if (autoSavedOnLoad) toast(`Saved your unfinished workout from ${formatShortDate(autoSavedOnLoad.completedAt)}`);
   </script>
 </body>
 </html>
