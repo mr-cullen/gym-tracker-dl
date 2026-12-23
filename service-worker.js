@@ -1,8 +1,8 @@
-// Service worker for Gym Tracker DL (the differential-training tracker).
+// Service worker for Gym Tracker DL.
 // Its caches all start with CACHE_PREFIX, and it only ever deletes its own old
 // caches, so it never touches the original Gym Tracker's offline cache.
 const CACHE_PREFIX = 'gym-tracker-dl-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const APP_FILES = ['./', './index.html'];
 
 self.addEventListener('install', event => {

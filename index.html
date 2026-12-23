@@ -94,11 +94,6 @@
     .segment.active { background: var(--surface-3); color: var(--text); }
     .segment span { display: block; font-size: 11px; font-weight: 550; margin-top: 3px; color: var(--muted); }
 
-    .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 15px; margin-top: 14px; }
-    .type-toggle .segment { padding: 10px 8px; }
-    .type-toggle .segment.active[data-set-type="varied"] { background: var(--accent); color: var(--accent-ink); }
-    .type-toggle .segment.active[data-set-type="varied"] span { color: var(--accent-ink); opacity: .75; }
-
     .mini-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; }
     .mini-seg button { padding: 10px 8px; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 750; font-size: 14px; }
     .mini-seg button.active { background: var(--accent); color: var(--accent-ink); }
@@ -170,7 +165,7 @@
     .exercise-card {
       width: 100%;
       display: grid;
-      grid-template-columns: 42px 1fr auto;
+      grid-template-columns: 42px 1fr auto auto;
       align-items: center;
       gap: 13px;
       padding: 15px;
@@ -192,16 +187,14 @@
     .target-chip { padding: 7px 10px; border-radius: 999px; background: var(--surface-3); color: var(--muted); font-size: 13px; font-weight: 700; }
     .target-chip.accent { background: var(--accent-soft); color: var(--accent); }
     .target-chip select { background: transparent; color: var(--text); border: 0; font-weight: 750; outline: none; }
-    .keep-line { margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .keep-line strong { color: var(--text); font-weight: 750; }
-
     .trend { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
     .trend-label { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .trend-items { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    .trend-item { padding: 7px 10px; border-radius: 11px; background: var(--surface-2); font-size: 13px; }
-    .trend-item b { font-weight: 800; }
-    .trend-item small { color: var(--muted); margin-left: 6px; }
-    .trend-item.latest { outline: 1px solid var(--line); }
+    .trend svg { display: block; width: 100%; height: auto; margin-top: 6px; }
+    .spark { width: 60px; height: 26px; display: block; }
+    .chart-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .chart-dot { fill: var(--accent); }
+    .chart-value { fill: var(--text); font-size: 13px; font-weight: 750; text-anchor: middle; }
+    .chart-date { fill: var(--muted); font-size: 11px; text-anchor: middle; }
 
     .last-workout { margin-top: 14px; overflow: hidden; }
     .last-head { padding: 15px 17px 12px; border-bottom: 1px solid var(--line); }
@@ -209,28 +202,22 @@
     .history-table { width: 100%; border-collapse: collapse; }
     .history-table th, .history-table td { padding: 11px 17px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; }
     .history-table tr:last-child td { border-bottom: 0; }
-    .history-table tr.has-variation td { border-bottom: 0; padding-bottom: 4px; }
-    .history-table tr.variation-row td { padding-top: 0; color: var(--muted); font-size: 12px; }
     .history-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
     .history-empty { padding: 16px 17px; color: var(--muted); font-size: 14px; }
 
-    .tag { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
-    .tag.std { background: var(--surface-3); color: var(--standard); }
-    .tag.var { background: var(--accent-soft); color: var(--accent); }
-
     .set-card { margin-top: 18px; padding: 18px; }
     .set-counter { color: var(--accent); font-size: 13px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }
-    .standard-note { margin-top: 14px; padding: 13px 14px; border-radius: 14px; background: var(--surface-2); font-size: 14px; line-height: 1.4; }
-    .standard-note strong { display: block; margin-bottom: 3px; }
-    .standard-note .muted { font-size: 13px; }
-    .cue-card { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid rgba(143,211,255,.3); }
-    .cue-title { font-size: 12px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
-    .cue-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-    .cue-list li { position: relative; padding-left: 18px; font-size: 16px; font-weight: 750; line-height: 1.3; }
-    .cue-list li::before { content: "↻"; position: absolute; left: 0; top: 1px; color: var(--accent); font-size: 13px; }
-    .cue-hint { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.4; }
-    .text-input { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 0 12px; font-size: 15px; outline: none; }
-    .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .suggest { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid rgba(143,211,255,.3); text-align: left; }
+    .suggest.warn { border-color: rgba(255,210,122,.5); }
+    .suggest-tag { font-size: 12px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); }
+    .suggest.warn .suggest-tag { color: var(--warning); }
+    .suggest-main { font-size: 19px; font-weight: 820; margin-top: 5px; }
+    .suggest-why { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .setup-note { margin-top: 14px; padding: 15px 17px; }
+    .setup-note summary { font-weight: 780; cursor: pointer; }
+    .setup-note ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.45; display: grid; gap: 6px; }
+    .next-row { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; text-align: left; }
+    .next-row:last-child { border-bottom: 0; }
 
     .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
     .field label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin: 0 0 7px 3px; }
@@ -256,7 +243,6 @@
     .recorded-sets { margin-top: 14px; display: grid; gap: 8px; }
     .recorded-set { padding: 11px 13px; border-radius: 12px; background: var(--surface-2); font-size: 14px; }
     .recorded-set .row-between { gap: 10px; }
-    .recorded-variation { margin-top: 4px; color: var(--muted); font-size: 12px; }
 
     .timer-card { margin-top: 18px; padding: 22px; text-align: center; }
     .timer-kicker { color: var(--muted); font-size: 13px; font-weight: 750; }
@@ -273,8 +259,6 @@
     .timer-circle::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--surface); }
     .timer-time { position: relative; z-index: 1; font-size: 54px; letter-spacing: -.05em; font-variant-numeric: tabular-nums; font-weight: 850; }
     .timer-next { position: relative; z-index: 1; color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .next-plan { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); text-align: left; font-size: 14px; }
-    .next-plan .cue-title { display: block; margin-bottom: 4px; }
     .timer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .complete-card { margin-top: 18px; padding: 22px; text-align: center; }
@@ -285,7 +269,7 @@
 
     .completion-hero { text-align: center; padding-top: 34px; }
     .completion-hero .big-check { width: 88px; height: 88px; border-radius: 30px; }
-    .completion-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .completion-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
     .stat { padding: 18px 8px; text-align: center; }
     .stat strong { display: block; font-size: 27px; }
     .stat span { color: var(--muted); font-size: 12px; }
@@ -329,14 +313,14 @@
         subtitle: '8 lifts + warm-up',
         exercises: [
           { id: 'warmup', muscle: 'Warm-up', name: 'Warm-up', type: 'warmup', detail: '5 min light cardio + 1-2 light warm-up sets of bench', duration: 300 },
-          { id: 'bench', muscle: 'Chest', name: 'Bench', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'row', muscle: 'Back', name: 'Row', sets: 3, repMin: 8, repMax: 12, restMin: 120, restMax: 120 },
-          { id: 'lat-pulldown', muscle: 'Back', name: 'Lat Pulldown', sets: 3, repMin: 8, repMax: 12, restMin: 90, restMax: 120 },
-          { id: 'overhead-press', muscle: 'Shoulders', name: 'Overhead Press', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'leg-press', muscle: 'Legs', name: 'Leg Press', sets: 3, repMin: 8, repMax: 12, restMin: 120, restMax: 120 },
-          { id: 'romanian-deadlift', muscle: 'Legs', name: 'Romanian Deadlift', sets: 3, repMin: 8, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 3, repMin: 8, repMax: 12, restMin: 60, restMax: 90 },
-          { id: 'machine-crunch', muscle: 'Abs', name: 'Machine Crunch', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 60 }
+          { id: 'bench', muscle: 'Chest', name: 'Bench', sets: 3, repMin: 6, repMax: 10 },
+          { id: 'row', muscle: 'Back', name: 'Row', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'lat-pulldown', muscle: 'Back', name: 'Lat Pulldown', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'overhead-press', muscle: 'Shoulders', name: 'Overhead Press', sets: 3, repMin: 6, repMax: 10 },
+          { id: 'leg-press', muscle: 'Legs', name: 'Leg Press', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'smith-deadlift', muscle: 'Legs', name: 'Smith Deadlift', sets: 2, repMin: 6, repMax: 8 },
+          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'machine-crunch', muscle: 'Abs', name: 'Machine Crunch', sets: 2, repMin: 12, repMax: 15 }
         ]
       },
       full: {
@@ -345,127 +329,54 @@
         subtitle: '19 lifts + warm-up',
         exercises: [
           { id: 'warmup', muscle: 'Warm-up', name: 'Warm-up', type: 'warmup', detail: '5 min light cardio + 1-2 light warm-up sets of bench', duration: 300 },
-          { id: 'bench', muscle: 'Chest', name: 'Bench', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'row', muscle: 'Back', name: 'Row', sets: 3, repMin: 8, repMax: 12, restMin: 120, restMax: 120 },
-          { id: 'incline-bench', muscle: 'Chest', name: 'Incline Bench', sets: 3, repMin: 8, repMax: 10, restMin: 90, restMax: 120 },
-          { id: 'lat-pulldown', muscle: 'Back', name: 'Lat Pulldown', sets: 3, repMin: 8, repMax: 12, restMin: 90, restMax: 120 },
-          { id: 'overhead-press', muscle: 'Shoulders', name: 'Overhead Press', sets: 3, repMin: 6, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'leg-press', muscle: 'Legs', name: 'Leg Press', sets: 3, repMin: 8, repMax: 12, restMin: 120, restMax: 120 },
-          { id: 'romanian-deadlift', muscle: 'Legs', name: 'Romanian Deadlift', sets: 3, repMin: 8, repMax: 10, restMin: 120, restMax: 120 },
-          { id: 'leg-extension', muscle: 'Legs', name: 'Leg Extension', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 90 },
-          { id: 'leg-curl', muscle: 'Legs', name: 'Leg Curl', sets: 2, repMin: 10, repMax: 15, restMin: 60, restMax: 90 },
-          { id: 'cable-fly', muscle: 'Chest', name: 'Cable Fly', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 90 },
-          { id: 'reverse-pec-deck', muscle: 'Shoulders', name: 'Reverse Pec Deck', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 60 },
-          { id: 'lateral-raise', muscle: 'Shoulders', name: 'Lateral Raise', sets: 2, repMin: 12, repMax: 20, restMin: 60, restMax: 60 },
-          { id: 'cable-pushdown', muscle: 'Triceps', name: 'Cable Pushdown', sets: 2, repMin: 10, repMax: 15, restMin: 60, restMax: 90 },
-          { id: 'skullcrusher', muscle: 'Triceps', name: 'Skullcrusher', sets: 2, repMin: 8, repMax: 12, restMin: 60, restMax: 90 },
-          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 2, repMin: 8, repMax: 12, restMin: 60, restMax: 90 },
-          { id: 'preacher-curl', muscle: 'Biceps', name: 'Preacher Curl', sets: 2, repMin: 10, repMax: 15, restMin: 60, restMax: 60 },
-          { id: 'reverse-ez-curl', muscle: 'Biceps', name: 'Reverse EZ Curl', sets: 2, repMin: 10, repMax: 15, restMin: 60, restMax: 60 },
-          { id: 'calf-raise', muscle: 'Legs', name: 'Calf Raise', sets: 2, repMin: 10, repMax: 15, restMin: 60, restMax: 60 },
-          { id: 'machine-crunch', muscle: 'Abs', name: 'Machine Crunch', sets: 2, repMin: 12, repMax: 15, restMin: 60, restMax: 60 }
+          { id: 'bench', muscle: 'Chest', name: 'Bench', sets: 3, repMin: 6, repMax: 10 },
+          { id: 'row', muscle: 'Back', name: 'Row', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'incline-bench', muscle: 'Chest', name: 'Incline Bench', sets: 3, repMin: 8, repMax: 10 },
+          { id: 'lat-pulldown', muscle: 'Back', name: 'Lat Pulldown', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'overhead-press', muscle: 'Shoulders', name: 'Overhead Press', sets: 3, repMin: 6, repMax: 10 },
+          { id: 'leg-press', muscle: 'Legs', name: 'Leg Press', sets: 3, repMin: 8, repMax: 12 },
+          { id: 'smith-deadlift', muscle: 'Legs', name: 'Smith Deadlift', sets: 2, repMin: 6, repMax: 8 },
+          { id: 'leg-extension', muscle: 'Legs', name: 'Leg Extension', sets: 2, repMin: 12, repMax: 15 },
+          { id: 'leg-curl', muscle: 'Legs', name: 'Leg Curl', sets: 2, repMin: 10, repMax: 15 },
+          { id: 'cable-fly', muscle: 'Chest', name: 'Cable Fly', sets: 2, repMin: 12, repMax: 15 },
+          { id: 'reverse-pec-deck', muscle: 'Shoulders', name: 'Reverse Pec Deck', sets: 2, repMin: 12, repMax: 15 },
+          { id: 'lateral-raise', muscle: 'Shoulders', name: 'Lateral Raise', sets: 2, repMin: 12, repMax: 20 },
+          { id: 'cable-pushdown', muscle: 'Triceps', name: 'Cable Pushdown', sets: 2, repMin: 10, repMax: 15 },
+          { id: 'skullcrusher', muscle: 'Triceps', name: 'Skullcrusher', sets: 2, repMin: 8, repMax: 12 },
+          { id: 'ez-curl', muscle: 'Biceps', name: 'EZ Curl', sets: 2, repMin: 8, repMax: 12 },
+          { id: 'preacher-curl', muscle: 'Biceps', name: 'Preacher Curl', sets: 2, repMin: 10, repMax: 15 },
+          { id: 'reverse-ez-curl', muscle: 'Biceps', name: 'Reverse EZ Curl', sets: 2, repMin: 10, repMax: 15 },
+          { id: 'calf-raise', muscle: 'Legs', name: 'Calf Raise', sets: 2, repMin: 10, repMax: 15 },
+          { id: 'machine-crunch', muscle: 'Abs', name: 'Machine Crunch', sets: 2, repMin: 12, repMax: 15 }
         ]
       }
     };
 
-    // Main lifts: set 1 stays standard so progress stays comparable; later sets are varied.
-    // Everything else: every set is varied.
-    const ANCHOR_IDS = new Set(['bench', 'row', 'incline-bench', 'lat-pulldown', 'overhead-press', 'leg-press', 'romanian-deadlift']);
+    const DEFAULT_REST = 90;
+    const REST_CHOICES = [60, 90, 120, 150, 180];
+    const DEADLIFT = 'smith-deadlift';
+    const OLD_RDL = 'romanian-deadlift';
 
-    // What never changes, whatever the cue says.
-    const KEEP_CONSTANT = {
-      'bench': 'shoulder blades set, controlled lowering, safeties in place',
-      'incline-bench': 'shoulder blades set, controlled lowering, safeties in place',
-      'row': 'neutral back',
-      'lat-pulldown': 'controlled return, no swinging',
-      'overhead-press': 'ribs down, no lower-back arch',
-      'leg-press': 'lower back stays on the pad',
-      'romanian-deadlift': 'neutral spine, dumbbells close to your legs',
-      'ez-curl': 'no swinging',
-      'skullcrusher': 'slow and controlled near your head',
-      'reverse-ez-curl': 'no swinging',
-      'preacher-curl': 'controlled bottom, no bouncing'
-    };
+    const DEADLIFT_SETUP = [
+      'Set the safety stops so the bar starts just below your knees, not near the floor. Only go lower once this feels easy for several weeks.',
+      'Stand with the bar over the middle of your feet and close to your legs.',
+      'Take a breath, brace your stomach, keep your back flat, and push the floor away.',
+      'Stand tall at the top without leaning back. Lower slowly and reset on the stops each rep.',
+      'Finish every set feeling like you had 3 or 4 more reps. Log only the plates you add, not the bar.'
+    ];
 
-    // "set" cues hold for the whole set. "rep" cues change on every rep.
-    const VARIATIONS = {
-      'bench': {
-        set: ['Close grip', 'Wide grip', 'Feet up on the bench', 'Feet planted wide', 'Feet planted narrow', 'Flatter back (less arch)'],
-        rep: ['Change the pause on your chest each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)', 'Touch slightly higher or lower each rep', 'Alternate leg drive on / off each rep', 'Change press speed each rep (slow ↔ explosive)']
-      },
-      'incline-bench': {
-        set: ['Close grip', 'Wide grip', 'Bench one notch steeper', 'Bench one notch flatter', 'Feet planted wide'],
-        rep: ['Change the pause on your chest each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)', 'Touch slightly higher or lower each rep', 'Change press speed each rep (slow ↔ explosive)']
-      },
-      'row': {
-        set: ['Overhand grip', 'Underhand grip', 'Wider grip', 'Closer grip'],
-        rep: ['Change torso angle slightly each rep (±10°)', 'Alternate elbows tucked / flared each rep', 'Change the squeeze at the top each rep (0–2 s)', 'Pull to belly ↔ lower chest, changing each rep', 'Change lowering speed each rep (1–4 s)']
-      },
-      'lat-pulldown': {
-        set: ['Wide grip', 'Close grip', 'Underhand grip', 'Neutral-grip handle', 'One arm at a time'],
-        rep: ['Change how far you lean back each rep (upright ↔ 20°)', 'Pull to collarbone ↔ sternum, changing each rep', 'Change the pause at the bottom each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)']
-      },
-      'overhead-press': {
-        set: ['Seated', 'Standing', 'Split stance', 'Wider grip', 'Closer grip'],
-        rep: ['Change lowering speed each rep (1–4 s)', 'Pause at forehead height on some reps', 'Change the pause at the bottom each rep (0–2 s)', 'Change press speed each rep (slow ↔ explosive)']
-      },
-      'leg-press': {
-        set: ['Feet high on the platform', 'Feet low on the platform', 'Wide stance', 'Narrow stance', 'Toes turned out', 'One leg at a time'],
-        rep: ['Change depth slightly each rep', 'Change the pause at the bottom each rep (0–2 s)', 'Shift pressure heels ↔ midfoot each rep', 'Change lowering speed each rep (1–4 s)']
-      },
-      'romanian-deadlift': {
-        set: ['Wider stance', 'Narrower stance', 'Staggered (kickstand) stance', 'Dumbbells at your sides (palms in)'],
-        rep: ['Change hinge depth slightly each rep', 'Change knee bend slightly each rep', 'Change lowering speed each rep (2–4 s)', 'Pause just below the knee on some reps']
-      },
-      'leg-extension': {
-        set: ['Toes pointed in', 'Toes pointed out', 'One leg at a time', 'Seat one notch back'],
-        rep: ['Change the squeeze at the top each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)', 'Mix full reps and top-half reps']
-      },
-      'leg-curl': {
-        set: ['Toes pointed', 'Toes pulled up', 'One leg at a time', 'Feet turned slightly in'],
-        rep: ['Change the squeeze at full curl each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)', 'Mix full reps and partial reps']
-      },
-      'cable-fly': {
-        set: ['High-to-low cables', 'Low-to-high cables', 'Cables at chest height', 'One arm at a time', 'Step further forward'],
-        rep: ['Bring hands together higher or lower each rep', 'Change the squeeze each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)']
-      },
-      'reverse-pec-deck': {
-        set: ['Neutral grip', 'Overhand grip', 'One arm at a time', 'Seat one notch higher', 'Seat one notch lower'],
-        rep: ['Change arm height slightly each rep', 'Change the pause at the back each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)']
-      },
-      'lateral-raise': {
-        set: ['Seated', 'One arm at a time', 'Lean away from a post', 'Arms slightly in front (scapular plane)'],
-        rep: ['Change raise height each rep', 'Change lowering speed each rep (1–4 s)', 'Shift hand path slightly forward or back each rep']
-      },
-      'cable-pushdown': {
-        set: ['Rope', 'Straight bar', 'One arm at a time', 'Underhand grip', 'Lean forward a little'],
-        rep: ['Change the pause at lockout each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)', 'Mix full reps and partial reps']
-      },
-      'skullcrusher': {
-        set: ['Lower to forehead', 'Lower behind your head', 'Close grip', 'Wider grip', 'Bench slightly inclined'],
-        rep: ['Change lowering speed each rep (2–4 s)', 'Change the pause at the bottom each rep (0–1 s)', 'Elbows slightly further back on some reps']
-      },
-      'ez-curl': {
-        set: ['Close grip', 'Wide grip', 'Back against a wall', 'Elbows slightly forward'],
-        rep: ['Change elbow position slightly each rep', 'Change the pause halfway up each rep (0–2 s)', 'Change lowering speed each rep (1–4 s)']
-      },
-      'preacher-curl': {
-        set: ['Close grip', 'Wide grip', 'One arm at a time', 'Steep side of the pad'],
-        rep: ['Change lowering speed each rep (1–4 s)', 'Change the pause at the bottom each rep (0–2 s)', 'Mix full reps and partial reps']
-      },
-      'reverse-ez-curl': {
-        set: ['Close grip', 'Wide grip', 'Back against a wall'],
-        rep: ['Change lowering speed each rep (1–4 s)', 'Change the pause halfway up each rep (0–2 s)', 'Change elbow position slightly each rep']
-      },
-      'calf-raise': {
-        set: ['Toes turned in', 'Toes turned out', 'One leg at a time', 'Knees slightly bent'],
-        rep: ['Change the pause in the stretch each rep (0–2 s)', 'Change the squeeze at the top each rep (0–2 s)', 'Change speed each rep']
-      },
-      'machine-crunch': {
-        set: ['Twist slightly left at the top', 'Twist slightly right at the top', 'Feet tucked under the pad', 'Hands higher on the handles'],
-        rep: ['Change the squeeze at the bottom each rep (0–2 s)', 'Change speed each rep', 'Mix full reps and partial reps']
-      }
+    // Only suggested when a lift is stuck. Each one can be logged as the same exercise.
+    const STUCK_TWEAKS = {
+      'bench': ['pause for 1 second on your chest', 'use a slightly closer grip'],
+      'incline-bench': ['pause for 1 second on your chest', 'set the bench one notch flatter'],
+      'row': ['squeeze for 1 second at the top', 'use an underhand grip'],
+      'lat-pulldown': ['use a neutral or underhand grip', 'pause for 1 second at the bottom'],
+      'overhead-press': ['press seated with back support', 'lower for 3 seconds'],
+      'leg-press': ['pause for 1 second at the bottom', 'lower for 3 seconds'],
+      'cable-pushdown': ['switch between rope and bar', 'pause for 1 second at lockout'],
+      'ez-curl': ['switch between close and wide grip', 'lower for 3 seconds']
     };
+    const DEFAULT_TWEAKS = ['lower for 3 seconds', 'pause for 1 second at the hardest point'];
 
     const defaultState = () => ({
       version: 1,
@@ -478,7 +389,7 @@
       exerciseHistory: {},
       activeSession: null,
       sessions: [],
-      differential: { enabled: true, level: 1 },
+      settingsVersion: 2,
       originalImportDecided: false
     });
 
@@ -492,17 +403,37 @@
     let wakeLock = null;
     let draft = null;
 
+    function swapDeadlift(ids) {
+      return [...new Set((ids || []).map(id => id === OLD_RDL ? DEADLIFT : id))];
+    }
+
     function normalizeState(stored) {
       const base = defaultState();
-      return {
+      const selections = { ...base.selections, ...(stored.selections || {}) };
+      Object.keys(selections).forEach(key => { selections[key] = swapDeadlift(selections[key]); });
+      const next = {
         ...base,
         ...stored,
-        selections: { ...base.selections, ...(stored.selections || {}) },
-        restPreferences: stored.restPreferences || {},
+        selections,
+        // Everything moved to a 90-second default, so timer choices from before that are dropped once.
+        restPreferences: stored.settingsVersion === 2 ? (stored.restPreferences || {}) : {},
         exerciseHistory: stored.exerciseHistory || {},
         sessions: Array.isArray(stored.sessions) ? stored.sessions : [],
-        differential: { ...base.differential, ...(stored.differential || {}) }
+        settingsVersion: 2
       };
+      delete next.differential;
+      const active = next.activeSession;
+      if (active?.exercises?.[OLD_RDL]) {
+        if (active.exercises[OLD_RDL].sets?.length) {
+          // Dumbbell RDL sets already logged today stay logged as RDLs.
+          active.selectedExerciseIds = active.selectedExerciseIds.filter(id => id !== OLD_RDL);
+        } else {
+          active.exercises[DEADLIFT] = { ...active.exercises[OLD_RDL], exerciseId: DEADLIFT };
+          delete active.exercises[OLD_RDL];
+          active.selectedExerciseIds = swapDeadlift(active.selectedExerciseIds);
+        }
+      }
+      return next;
     }
 
     function loadState() {
@@ -545,12 +476,9 @@
       return `${mins}:${String(secs).padStart(2, '0')}`;
     }
 
-    function formatRestLabel(exercise) {
-      if (exercise.restMin === exercise.restMax) return exercise.restMax >= 120 ? `${exercise.restMax / 60} min` : `${exercise.restMax} sec`;
-      const lower = exercise.restMin >= 120 ? `${exercise.restMin / 60} min` : `${exercise.restMin} sec`;
-      const upper = exercise.restMax >= 120 ? `${exercise.restMax / 60} min` : `${exercise.restMax} sec`;
-      return `${lower} - ${upper}`;
-    }
+    function restFor(exercise) { return state.restPreferences[exercise.id] || DEFAULT_REST; }
+
+    function formatRestLabel(exercise) { return `${restFor(exercise)} sec`; }
 
     function currentRoutine() {
       const id = state.activeSession?.routineId || state.preferredRoutine;
@@ -588,119 +516,218 @@
       return null;
     }
 
-    // ---------- Differential training helpers ----------
+    // ---------- Progress and suggestions ----------
 
-    function differentialOn() { return !!state.differential?.enabled; }
-    function isAnchorExercise(exercise) { return ANCHOR_IDS.has(exercise.id); }
-
-    // Sets saved before this app existed (or copied from the original) have no type: they were standard.
-    function setTypeOf(set) { return set?.type === 'varied' ? 'varied' : 'standard'; }
-
-    function defaultSetType(exercise, setNumber) {
-      if (!differentialOn() || !VARIATIONS[exercise.id]) return 'standard';
-      if (isAnchorExercise(exercise)) return setNumber === 1 ? 'standard' : 'varied';
-      return 'varied';
-    }
-
-    function pickOne(list, avoid) {
-      const fresh = list.filter(item => !avoid.includes(item));
-      const pool = fresh.length ? fresh : list;
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function cuesUsedIn(log) {
-      return (log?.sets || []).flatMap(set => Array.isArray(set.cues) ? set.cues : []);
-    }
-
-    // Level 1: one thing. Level 2: one whole-set change + one rep-to-rep change. Level 3: one + two.
-    function generateCues(exerciseId, avoid = []) {
-      const library = VARIATIONS[exerciseId];
-      if (!library) return [];
-      const level = Math.min(3, Math.max(1, Number(state.differential?.level) || 1));
-      const cues = [];
-      if (level === 1) {
-        cues.push(pickOne(Math.random() < 0.5 ? library.set : library.rep, avoid));
-      } else {
-        cues.push(pickOne(library.set, avoid));
-        for (let i = 1; i < level; i++) cues.push(pickOne(library.rep, [...avoid, ...cues]));
-      }
-      return [...new Set(cues)];
-    }
-
-    function ensureSetPlan(exercise, log, setNumber) {
-      if (log.pending && log.pending.setNumber === setNumber) {
-        if (log.pending.type === 'varied' && !log.pending.cues?.length) {
-          log.pending.cues = generateCues(exercise.id, cuesUsedIn(log));
-          log.pending.text = log.pending.cues.join(' · ');
-          saveState();
-        }
-        return log.pending;
-      }
-      const type = defaultSetType(exercise, setNumber);
-      const cues = type === 'varied' ? generateCues(exercise.id, cuesUsedIn(log)) : [];
-      log.pending = { setNumber, type, cues, text: cues.join(' · ') };
-      saveState();
-      return log.pending;
-    }
-
-    function effectiveType(plan) {
-      return differentialOn() ? (plan?.type || 'standard') : 'standard';
-    }
-
-    // Standard sets from past workouts, newest first: the numbers your progress is measured on.
-    function getStandardHistory(exerciseId) {
-      const activeId = state.activeSession?.id;
-      const entries = [];
+    // Past visits for one exercise, newest first. Older workouts may mix standard and varied sets;
+    // where a visit has standard sets, only those count, so the numbers stay comparable.
+    function getVisits(exerciseId) {
+      const active = state.activeSession;
+      const skipId = active && !active.exercises?.[exerciseId]?.completed ? active.id : null;
       const seen = new Set();
-      [...(state.exerciseHistory?.[exerciseId] || [])].forEach(entry => {
-        if (entry.sourceSessionId === activeId) return;
-        seen.add(entry.sourceSessionId);
-        entries.push({ completedAt: entry.completedAt, sets: entry.sets || [] });
-      });
+      const visits = [];
+      const add = (id, completedAt, allSets) => {
+        if (!allSets?.length || id === skipId || seen.has(id)) return;
+        seen.add(id);
+        const standard = allSets.filter(set => set.type !== 'varied');
+        const sets = (standard.length ? standard : allSets).map(set => ({ ...set, weight: Number(set.weight), reps: Number(set.reps) }));
+        visits.push({
+          completedAt, sets, count: allSets.length,
+          top: Math.max(...sets.map(set => set.weight)),
+          average: sets.reduce((sum, set) => sum + set.weight, 0) / sets.length,
+          totalReps: sets.reduce((sum, set) => sum + set.reps, 0)
+        });
+      };
+      (state.exerciseHistory?.[exerciseId] || []).forEach(entry => add(entry.sourceSessionId, entry.completedAt, entry.sets));
       state.sessions.forEach(session => {
-        if (session.id === activeId || seen.has(session.id)) return;
         const log = session.exercises?.[exerciseId];
-        if (log?.sets?.length) entries.push({ completedAt: log.completedAt || session.completedAt || session.startedAt, sets: log.sets });
+        add(session.id, log?.completedAt || session.completedAt || session.startedAt, log?.sets);
       });
-      return entries
-        .map(entry => ({ completedAt: entry.completedAt, set: entry.sets.find(set => setTypeOf(set) === 'standard') }))
-        .filter(item => item.set)
-        .sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
+      return visits.sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
     }
 
-    // Dumbbell RDL is logged as the total of both dumbbells, so the next pair up is +10 lb.
-    const WEIGHT_STEP = { 'romanian-deadlift': 10 };
+    // About 3.5% heavier, in 2.5 lb steps.
+    function heavier(weight) { return weight + Math.max(2.5, Math.round((weight * 0.035) / 2.5) * 2.5); }
 
-    // About 3.5% heavier, in 2.5 lb steps (e.g. bench 140 → 145, overhead press 90 → 92.5, leg press 275 → 285).
-    function nextWeight(exerciseId, weight) {
-      if (WEIGHT_STEP[exerciseId]) return weight + WEIGHT_STEP[exerciseId];
-      return weight + Math.max(2.5, Math.round((weight * 0.035) / 2.5) * 2.5);
+    function lighter(weight, fraction = 0.1) {
+      const step = weight >= 50 ? 5 : 2.5;
+      return Math.max(0, Math.floor((weight * (1 - fraction)) / step) * step);
     }
 
-    // Double progression: same rep range; go up once the standard set reaches the top of it.
-    function standardTarget(exercise) {
-      const latest = getStandardHistory(exercise.id)[0];
-      if (!latest) return null;
-      const weight = Number(latest.set.weight);
-      const reps = Number(latest.set.reps);
-      if (reps >= exercise.repMax) {
-        const next = nextWeight(exercise.id, weight);
-        return { weight: next, text: `Last time: ${weight} lb × ${reps}, the top of your range. Go up to ${next} lb and do as many clean reps as you can, stopping 1–2 short of failure.` };
+    function daysSince(iso) { return (Date.now() - new Date(iso).getTime()) / 86400000; }
+
+    function formatWeight(exercise, weight) {
+      if (exercise.id !== DEADLIFT) return `${weight} lb`;
+      return weight ? `${weight} lb of plates` : 'Bar only';
+    }
+
+    function tweakFor(exercise, seed) {
+      const list = STUCK_TWEAKS[exercise.id] || DEFAULT_TWEAKS;
+      return list[seed % list.length];
+    }
+
+    function missedMinimum(exercise, visit) { return visit.sets.some(set => set.reps < exercise.repMin); }
+
+    function hitTop(exercise, visit) {
+      return visit.count >= exercise.sets && visit.sets.every(set => set.reps >= exercise.repMax && set.weight === visit.top);
+    }
+
+    // What to do on set 1 of a visit, from the visits before it.
+    function suggestVisit(exercise, visits = getVisits(exercise.id)) {
+      if (exercise.id === DEADLIFT) return suggestDeadliftVisit(exercise, visits);
+      const { repMin, repMax } = exercise;
+      if (!visits.length) return { tag: 'First time', weight: null, reps: `${repMin}-${repMax}`, why: `Pick a weight you could lift about ${repMax + 2} times, and stop at ${repMax}.` };
+      const [last, prev] = visits;
+      const top = last.top;
+
+      if (daysSince(last.completedAt) >= 21) {
+        return { tag: 'Ease back in', weight: lighter(top), reps: `${repMin}-${repMax}`, why: `It's been ${Math.round(daysSince(last.completedAt) / 7)} weeks. Start about 10% below your last ${top} lb.` };
       }
-      return { weight, text: `Last time: ${weight} lb × ${reps}. Stay at ${weight} lb and aim for at least ${Math.max(reps + 1, exercise.repMin)} reps.` };
+      if (hitTop(exercise, last)) {
+        return { tag: 'Go up', weight: heavier(top), reps: `${repMin}+`, why: `You got ${repMax} or more on every set at ${top} lb.` };
+      }
+      if (missedMinimum(exercise, last)) {
+        const misses = visits.slice(0, 3).filter(visit => visit.top >= top && missedMinimum(exercise, visit)).length;
+        if (misses >= 2) {
+          return { tag: 'Change it up', warn: true, weight: lighter(top), reps: `${repMin}-${repMax}`, why: `You've come up short at ${top} lb or more ${misses} times lately. Go lighter for a visit and ${tweakFor(exercise, visits.length)}.` };
+        }
+        if (prev && top > prev.top) {
+          const good = visits.slice(1).find(visit => visit.top < top && !missedMinimum(exercise, visit));
+          if (good) {
+            const middle = Math.floor((good.top + top) / 2 / 2.5) * 2.5;
+            if (hitTop(exercise, good) && middle > good.top) {
+              return { tag: 'Smaller jump', weight: middle, reps: `${repMin}+`, why: `${top} lb was too big a jump. Split the difference, or repeat ${good.top} lb if your gym doesn't have ${middle}.` };
+            }
+            return { tag: 'Step back', warn: true, weight: good.top, reps: `${repMax}`, why: `${top} lb was too much. Get ${repMax} on every set at ${good.top} lb before trying it again.` };
+          }
+        }
+        if (last.sets[0].reps < repMin) {
+          return { tag: 'Drop weight', warn: true, weight: lighter(top), reps: `${repMin}-${repMax}`, why: `Your first set at ${top} lb fell short of ${repMin} reps. Drop about 10% and build back.` };
+        }
+        return { tag: 'Same weight', weight: last.sets[0].weight, reps: `${Math.min(repMax, Math.max(repMin, last.sets[0].reps))}`, why: 'Your first set was fine but you faded later. Start the same and lighten later sets if you need to.' };
+      }
+      if (prev && top < prev.top && !missedMinimum(exercise, prev)) {
+        return { tag: 'Back up', weight: prev.top, reps: `${repMin}+`, why: `The lighter visit went well. Go back to ${prev.top} lb.` };
+      }
+      const third = visits[2];
+      if (third && prev.top === top && third.top === top && third.sets.length === last.sets.length && last.totalReps <= third.totalReps) {
+        return { tag: 'Change it up', warn: true, weight: lighter(top), reps: `${repMin}-${repMax}`, why: `Three visits at ${top} lb without gaining reps. Go lighter for a visit and ${tweakFor(exercise, visits.length)}, then return to ${top} lb.` };
+      }
+      const reps = Math.min(repMax, last.sets[0].reps + 1);
+      return { tag: 'Add a rep', weight: top, reps: `${reps}`, why: `Stay at ${top} lb until you get ${repMax} on every set.` };
     }
 
-    function renderTag(set) {
-      return setTypeOf(set) === 'varied' ? '<span class="tag var">Var</span>' : '<span class="tag std">Std</span>';
+    // Deadlifts move slowly on purpose: two clean visits per weight, 5 lb at a time, and your back has the final say.
+    function suggestDeadliftVisit(exercise, visits) {
+      const { repMin, repMax } = exercise;
+      const reps = `${repMin}-${repMax}`;
+      if (!visits.length) {
+        const rdl = getVisits(OLD_RDL)[0]?.top || 0;
+        const start = Math.min(50, Math.floor(rdl / 2 / 10) * 10);
+        return { tag: 'Start light', weight: start, reps, why: start
+          ? `No more than half of your last dumbbell RDL (${rdl} lb total). It should feel easy.`
+          : 'Learn the movement with the bar first. It should feel easy.' };
+      }
+      const [last, prev] = visits;
+      const top = last.top;
+      const felt = value => last.sets.some(set => set.back === value);
+      const clean = visit => hitTop(exercise, visit) && visit.sets.every(set => set.back === 'fine');
+      if (felt('pain')) return { tag: 'Back first', headline: 'Skip until pain-free', warn: true, weight: lighter(top, 0.5), reps, why: `You logged back pain last time. Skip deadlifts until your back is pain-free day to day, then restart at half the weight (${formatWeight(exercise, lighter(top, 0.5)).toLowerCase()}). If pain lingers, see a doctor or physical therapist.` };
+      if (felt('tight')) return { tag: 'Go lighter', warn: true, weight: lighter(top, 0.2), reps, why: 'Your back felt tight last time. Drop about 20% and keep the bar close.' };
+      if (daysSince(last.completedAt) >= 14) return { tag: 'Ease back in', weight: lighter(top, 0.2), reps, why: "It's been two weeks or more. Drop about 20% and rebuild." };
+      if (missedMinimum(exercise, last)) return { tag: 'Go lighter', warn: true, weight: lighter(top, 0.2), reps, why: 'You fell short last time, which is too heavy for this stage. Drop about 20%.' };
+      if (clean(last) && prev && clean(prev) && prev.top === top) return { tag: 'Go up a little', weight: top + 5, reps, why: `Two clean visits at ${formatWeight(exercise, top).toLowerCase()} with a happy back. Add 5 lb, no more.` };
+      if (clean(last)) return { tag: 'Repeat it', weight: top, reps: `${repMax}`, why: 'That was clean. Do it once more before adding weight.' };
+      return { tag: 'Same weight', weight: top, reps, why: `Get ${repMax} easy reps on every set, on two visits, before adding weight.` };
     }
 
-    function renderRecordedSets(log, style = '') {
+    // What to do on the next set, from how today's sets have gone.
+    function suggestSet(exercise, log) {
+      if (!log.sets.length) return suggestVisit(exercise);
+      const { repMin, repMax } = exercise;
+      const last = log.sets[log.sets.length - 1];
+      const weight = Number(last.weight);
+      const reps = Number(last.reps);
+
+      if (exercise.id === DEADLIFT) {
+        if (last.back === 'pain') return { stop: true, warn: true, tag: 'Stop here', weight: null, reps: '', why: "Don't do another set today. Get medical care promptly if you have leg weakness, numbness around your groin, or trouble with your bladder or bowels." };
+        if (last.back === 'tight' && !weight) return { stop: true, warn: true, tag: 'Stop here', weight: null, reps: '', why: 'Your back feels tight and there is no weight left to take off. Call it for today.' };
+        if (last.back === 'tight' || reps < repMin) return { warn: true, tag: 'Go lighter', weight: lighter(weight, 0.2), reps: `${repMin}`, why: 'Drop about 20%. If your back still feels off, stop there for today.' };
+        return { tag: 'Same weight', weight, reps: `${repMin}-${repMax}`, why: 'No increases mid-workout on this one, even if it feels easy.' };
+      }
+      if (reps < repMin) {
+        const misses = log.sets.filter(set => Number(set.reps) < repMin).length;
+        const next = lighter(weight, reps <= repMin - 3 ? 0.15 : 0.1);
+        if (misses >= 2) return { warn: true, tag: 'Change it up', weight: next, reps: `${repMin}-${repMax}`, why: `Second short set today. Go lighter and ${tweakFor(exercise, log.sets.length)}.` };
+        return { warn: true, tag: 'Drop weight', weight: next, reps: `${repMin}-${repMax}`, why: `You got ${reps}, short of the ${repMin} minimum. Lighten up and get good reps in.` };
+      }
+      if (reps >= repMax + 2) return { tag: 'Go up', weight: heavier(weight), reps: `${repMin}+`, why: `${reps} reps is well past ${repMax}, so this is too light.` };
+      return { tag: 'Same weight', weight, reps: `${repMin}-${repMax}`, why: reps >= repMax ? 'Match it on every set and you go up next visit.' : 'Losing a rep or two from the last set is normal.' };
+    }
+
+    function suggestionHeadline(exercise, tip) {
+      if (tip.stop) return 'Done with deadlifts for today';
+      if (tip.headline) return tip.headline;
+      return tip.weight === null ? `${tip.reps} reps` : `${formatWeight(exercise, tip.weight)} × ${tip.reps}`;
+    }
+
+    function renderSuggestion(exercise, tip, label = '') {
+      return `
+        <div class="suggest ${tip.warn ? 'warn' : ''}">
+          <div class="suggest-tag">${label ? `${label}: ` : ''}${escapeHtml(tip.tag)}</div>
+          <div class="suggest-main">${escapeHtml(suggestionHeadline(exercise, tip))}</div>
+          <div class="suggest-why">${escapeHtml(tip.why)}</div>
+        </div>
+      `;
+    }
+
+    // ---------- Line graphs: average weight per visit, last 4 visits ----------
+
+    function chartPoints(visits, width, height, padX, padTop, padBottom) {
+      const items = visits.slice(0, 4).reverse();
+      const values = items.map(visit => visit.average);
+      const low = Math.min(...values);
+      const range = Math.max(...values) - low;
+      return items.map((visit, index) => ({
+        visit,
+        x: items.length === 1 ? width / 2 : padX + (index * (width - 2 * padX)) / (items.length - 1),
+        y: range ? padTop + (1 - (visit.average - low) / range) * (height - padTop - padBottom) : (padTop + height - padBottom) / 2
+      }));
+    }
+
+    function linePath(points) { return points.map(point => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' '); }
+
+    function renderTrend(visits) {
+      if (!visits.length) return '<div class="trend"><div class="trend-label">Average weight</div><div class="muted small" style="margin-top:6px">Your graph starts after your first visit.</div></div>';
+      const points = chartPoints(visits, 320, 110, 34, 28, 28);
+      const label = points.map(({ visit }) => `${formatShortDate(visit.completedAt)}: ${Number(visit.average.toFixed(1))} lb`).join(', ');
+      return `
+        <div class="trend">
+          <div class="trend-label">Average weight · ${points.length === 1 ? 'last visit' : `last ${points.length} visits`}</div>
+          <svg viewBox="0 0 320 110" role="img" aria-label="${escapeHtml(label)}">
+            <polyline class="chart-line" points="${linePath(points)}" />
+            ${points.map(({ visit, x, y }) => `
+              <circle class="chart-dot" cx="${x}" cy="${y}" r="4" />
+              <text class="chart-value" x="${x}" y="${y - 11}">${Number(visit.average.toFixed(1))}</text>
+              <text class="chart-date" x="${x}" y="105">${escapeHtml(formatShortDate(visit.completedAt))}</text>
+            `).join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderSparkline(visits) {
+      if (visits.length < 2) return '<span></span>';
+      const points = chartPoints(visits, 60, 26, 4, 4, 4);
+      const end = points[points.length - 1];
+      return `<svg class="spark" viewBox="0 0 60 26" aria-hidden="true"><polyline class="chart-line" points="${linePath(points)}" /><circle class="chart-dot" cx="${end.x}" cy="${end.y}" r="3" /></svg>`;
+    }
+
+    function renderRecordedSets(exercise, log, style = '') {
       return `
         <div class="recorded-sets" ${style ? `style="${style}"` : ''}>
           ${log.sets.map((set, index) => `
             <div class="recorded-set">
-              <div class="row-between"><span>Set ${index + 1}${renderTag(set)}</span><strong>${escapeHtml(set.weight)} lb × ${escapeHtml(set.reps)}</strong></div>
-              ${setTypeOf(set) === 'varied' && set.variation ? `<div class="recorded-variation">↻ ${escapeHtml(set.variation)}</div>` : ''}
+              <div class="row-between"><span>Set ${index + 1}</span><strong>${escapeHtml(formatWeight(exercise, set.weight))} × ${escapeHtml(set.reps)}</strong></div>
             </div>
           `).join('')}
         </div>
@@ -743,7 +770,6 @@
           .sort((a, b) => new Date(a.completedAt) - new Date(b.completedAt))
           .slice(-100);
       });
-      state.restPreferences = { ...(data.restPreferences || {}), ...state.restPreferences };
       return incoming.length;
     }
 
@@ -753,7 +779,7 @@
       const wasEmpty = !state.sessions.length;
       const added = mergeHistory(data);
       if (wasEmpty) {
-        if (data.selections) state.selections = { ...state.selections, ...data.selections };
+        Object.entries(data.selections || {}).forEach(([key, ids]) => { state.selections[key] = swapDeadlift(ids); });
         if (routines[data.preferredRoutine]) state.preferredRoutine = data.preferredRoutine;
       }
       state.originalImportDecided = true;
@@ -778,7 +804,7 @@
       warmupInterval = null;
     }
 
-    // Keep typed weight/reps if the screen redraws (e.g. switching Standard/Varied).
+    // Keep typed weight/reps if the screen redraws (e.g. after changing a setting).
     function captureDraft() {
       const form = document.getElementById('setForm');
       if (!form || form.dataset.submitted) return;
@@ -786,7 +812,8 @@
         exerciseId: form.dataset.exercise,
         setNumber: Number(form.dataset.setNumber),
         weight: document.getElementById('weightInput')?.value ?? '',
-        reps: document.getElementById('repsInput')?.value ?? ''
+        reps: document.getElementById('repsInput')?.value ?? '',
+        back: document.querySelector('[data-back].active')?.dataset.back
       };
     }
 
@@ -812,19 +839,16 @@
           <div class="container">
             <div class="row-between">
               <div>
-                <div class="eyebrow">Differential training</div>
                 <h1>Gym Tracker</h1>
               </div>
               <button class="nav-button" id="openSettings" aria-label="Open settings">•••</button>
             </div>
-            <p class="subhead">${differentialOn()
-              ? 'Set 1 of your main lifts stays standard so you can track progress. Every other set gets something to change.'
-              : 'Differential training is off: every set is standard. Turn it back on in settings.'}</p>
+            <p class="subhead">Pick your lifts. You'll get a suggested weight for each set.</p>
 
             ${original ? `
               <div class="card banner">
                 <h3>Bring over your history?</h3>
-                <p>Copy ${original.sessions?.length || 0} past workout${original.sessions?.length === 1 ? '' : 's'} from your original Gym Tracker so "Last workout" and your standard-set history start filled in. The original stays exactly as it is.</p>
+                <p>Copy ${original.sessions?.length || 0} past workout${original.sessions?.length === 1 ? '' : 's'} from your original Gym Tracker so your graphs and suggestions start filled in. The original stays exactly as it is.</p>
                 <div class="button-pair">
                   <button class="primary" id="bannerCopy">Copy history</button>
                   <button class="secondary" id="bannerSkip">Start fresh</button>
@@ -919,7 +943,7 @@
                 const summary = exercise.type === 'warmup'
                   ? (isComplete ? 'Warm-up completed' : escapeHtml(exercise.detail))
                   : (setCount
-                    ? `${setCount}/${exercise.sets} sets recorded · ${log.sets.map(s => `${escapeHtml(s.weight)} × ${escapeHtml(s.reps)}${setTypeOf(s) === 'varied' ? ' ↻' : ''}`).join(', ')}`
+                    ? `${setCount}/${exercise.sets} sets recorded · ${log.sets.map(s => `${escapeHtml(s.weight)} × ${escapeHtml(s.reps)}`).join(', ')}`
                     : `${exercise.sets} × ${exercise.repMin}-${exercise.repMax} · ${formatRestLabel(exercise)} rest`);
                 return `
                   <button class="exercise-card ${isComplete ? 'complete' : ''} ${isInProgress ? 'active' : ''}" data-open-exercise="${exercise.id}">
@@ -928,6 +952,7 @@
                       <span class="exercise-name">${escapeHtml(exercise.name)}</span>
                       <span class="set-summary">${summary}</span>
                     </span>
+                    ${exercise.type === 'warmup' ? '<span></span>' : renderSparkline(getVisits(exercise.id))}
                     <span class="chevron">›</span>
                   </button>
                 `;
@@ -958,14 +983,9 @@
       if (exercise.type === 'warmup') return renderWarmup(exercise, log);
 
       const last = getLastExerciseLog(exerciseId);
-      const chosenRest = state.restPreferences[exercise.id] || exercise.restMax;
       const nextSet = log.sets.length + 1;
       const finalRecorded = log.sets.length >= exercise.sets;
       const resting = log.restEnd && new Date(log.restEnd).getTime() > Date.now() && !finalRecorded;
-      const anchor = isAnchorExercise(exercise);
-      const trend = anchor ? getStandardHistory(exercise.id).slice(0, 4) : [];
-      const keep = KEEP_CONSTANT[exercise.id];
-
       let body = '';
       if (log.completed) body = renderCompletedExercise(exercise, log);
       else if (resting) body = renderRestTimer(exercise, log);
@@ -982,29 +1002,21 @@
             <div class="card target-block">
               <div class="target-line">${exercise.sets} sets × ${exercise.repMin}-${exercise.repMax} reps</div>
               <div class="target-details">
-                ${differentialOn() && VARIATIONS[exercise.id] ? `<span class="target-chip accent">${anchor ? 'Set 1 standard · then varied' : 'Every set varied'}</span>` : ''}
-                <span class="target-chip">Rest: ${formatRestLabel(exercise)}</span>
-                ${exercise.restMin !== exercise.restMax ? `
-                  <span class="target-chip">Timer:
-                    <select id="restChoice" aria-label="Rest timer length">
-                      <option value="${exercise.restMin}" ${chosenRest === exercise.restMin ? 'selected' : ''}>${formatDuration(exercise.restMin)}</option>
-                      <option value="${exercise.restMax}" ${chosenRest === exercise.restMax ? 'selected' : ''}>${formatDuration(exercise.restMax)}</option>
-                    </select>
-                  </span>
-                ` : ''}
+                <span class="target-chip">Rest timer:
+                  <select id="restChoice" aria-label="Rest timer length">
+                    ${REST_CHOICES.map(seconds => `<option value="${seconds}" ${restFor(exercise) === seconds ? 'selected' : ''}>${formatDuration(seconds)}</option>`).join('')}
+                  </select>
+                </span>
               </div>
-              ${keep && differentialOn() ? `<div class="keep-line">Never vary: <strong>${escapeHtml(keep)}</strong></div>` : ''}
-              ${anchor ? `
-                <div class="trend">
-                  <div class="trend-label">Standard set history</div>
-                  ${trend.length ? `
-                    <div class="trend-items">
-                      ${trend.map((item, index) => `<span class="trend-item ${index === 0 ? 'latest' : ''}"><b>${escapeHtml(item.set.weight)} × ${escapeHtml(item.set.reps)}</b><small>${formatShortDate(item.completedAt)}</small></span>`).join('')}
-                    </div>
-                  ` : `<div class="muted small" style="margin-top:6px">Your first standard set will show up here.</div>`}
-                </div>
-              ` : ''}
+              ${renderTrend(getVisits(exercise.id))}
             </div>
+
+            ${exercise.id === DEADLIFT ? `
+              <details class="card setup-note" ${last ? '' : 'open'}>
+                <summary>Setup that protects your back</summary>
+                <ul>${DEADLIFT_SETUP.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+              </details>
+            ` : ''}
 
             ${renderLastWorkout(last, exercise)}
             ${body}
@@ -1042,13 +1054,7 @@
           <table class="history-table">
             <thead><tr><th>Set</th><th>Weight</th><th>Reps</th></tr></thead>
             <tbody>
-              ${last.log.sets.map((set, index) => {
-                const varied = setTypeOf(set) === 'varied' && set.variation;
-                return `
-                  <tr class="${varied ? 'has-variation' : ''}"><td>${index + 1}${renderTag(set)}</td><td>${escapeHtml(set.weight)} lb</td><td>${escapeHtml(set.reps)}</td></tr>
-                  ${varied ? `<tr class="variation-row"><td colspan="3">↻ ${escapeHtml(set.variation)}</td></tr>` : ''}
-                `;
-              }).join('')}
+              ${last.log.sets.map((set, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(formatWeight(exercise, set.weight))}</td><td>${escapeHtml(set.reps)}</td></tr>`).join('')}
             </tbody>
           </table>
         </div>
@@ -1056,56 +1062,36 @@
     }
 
     function renderSetEntry(exercise, log, nextSet, last) {
-      const plan = ensureSetPlan(exercise, log, nextSet);
-      const type = effectiveType(plan);
-      const anchor = isAnchorExercise(exercise);
-      const showToggle = differentialOn() && !!VARIATIONS[exercise.id];
-      const priorCurrent = log.sets[log.sets.length - 1];
-      const priorLastWorkout = last?.log?.sets?.[nextSet - 1] || last?.log?.sets?.[last.log.sets.length - 1];
-      const target = anchor && type === 'standard' && nextSet === 1 ? standardTarget(exercise) : null;
-      const quickWeight = target?.weight ?? priorCurrent?.weight ?? priorLastWorkout?.weight;
+      const tip = suggestSet(exercise, log);
+      const deadlift = exercise.id === DEADLIFT;
       const kept = draft && draft.exerciseId === exercise.id && draft.setNumber === nextSet ? draft : null;
+
+      if (tip.stop) {
+        return `
+          <div class="card set-card">
+            ${renderSuggestion(exercise, tip)}
+            ${renderRecordedSets(exercise, log)}
+            <div class="spacer-16"></div>
+            <button class="primary" id="completeExercise">End this exercise</button>
+            <button class="text-button danger" id="undoSet" style="margin-top:8px">Undo last set</button>
+          </div>
+        `;
+      }
 
       return `
         <div class="card set-card">
           <div class="set-counter">Set ${nextSet} of ${exercise.sets}</div>
           <h2 style="margin-top:6px">Record this set</h2>
+          ${renderSuggestion(exercise, tip, 'Suggested')}
           <form id="setForm" data-exercise="${exercise.id}" data-set-number="${nextSet}" novalidate>
-            ${showToggle ? `
-              <div class="type-toggle" role="group" aria-label="Set type">
-                <button type="button" class="segment ${type === 'standard' ? 'active' : ''}" data-set-type="standard" aria-pressed="${type === 'standard'}">Standard<span>${anchor && nextSet === 1 ? 'Your progress set' : 'Usual technique'}</span></button>
-                <button type="button" class="segment ${type === 'varied' ? 'active' : ''}" data-set-type="varied" aria-pressed="${type === 'varied'}">Varied<span>Change it up</span></button>
-              </div>
-            ` : ''}
-
-            ${type === 'varied' ? `
-              <div class="cue-card">
-                <div class="row-between">
-                  <span class="cue-title">Try this set</span>
-                  <button type="button" class="text-button" id="shuffleCue" style="padding:4px 2px">↻ Shuffle</button>
-                </div>
-                <ul class="cue-list">${plan.cues.map(cue => `<li>${escapeHtml(cue)}</li>`).join('')}</ul>
-                <div class="cue-hint">"Each rep" cues should change on every rep. Don't chase a perfect rep. Use a weight you can handle in the hardest version and stop 1–3 reps short of failure.</div>
-                <div class="field" style="margin-top:12px">
-                  <label for="variationInput">What you varied (saved with the set)</label>
-                  <input id="variationInput" class="text-input" type="text" maxlength="160" autocomplete="off" value="${escapeHtml(plan.text)}" />
-                </div>
-              </div>
-            ` : (showToggle || anchor) ? `
-              <div class="standard-note">
-                <strong>${anchor && nextSet === 1 ? 'Standard technique: this is your progress set' : 'Standard technique'}</strong>
-                <span class="muted">${target ? escapeHtml(target.text) : (anchor && nextSet === 1 ? 'Do it your usual way so it stays comparable week to week.' : 'Your usual way of doing the lift.')}</span>
-              </div>
-            ` : ''}
-
             <div class="input-grid">
               <div class="field">
-                <label for="weightInput">Weight</label>
+                <label for="weightInput">${deadlift ? 'Plates added' : 'Weight'}</label>
                 <div class="input-wrap">
                   <input id="weightInput" name="weight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0" autocomplete="off" value="${escapeHtml(kept?.weight ?? '')}" />
                   <span class="input-suffix">lb</span>
                 </div>
-                ${quickWeight !== undefined ? `<button class="quick-fill" type="button" id="quickWeight" data-weight="${escapeHtml(quickWeight)}">Use ${escapeHtml(quickWeight)} lb</button>` : ''}
+                ${tip.weight !== null ? `<button class="quick-fill" type="button" id="quickWeight" data-weight="${escapeHtml(tip.weight)}">Use ${tip.weight || !deadlift ? `${escapeHtml(tip.weight)} lb` : 'bar only'}</button>` : ''}
               </div>
               <div class="field">
                 <label for="repsInput">Reps</label>
@@ -1115,12 +1101,18 @@
                 </div>
               </div>
             </div>
-            <div class="error" id="setError">Enter a weight and a whole-number rep count.</div>
+            ${deadlift ? `
+              <div class="setting-label">How did your lower back feel?</div>
+              <div class="mini-seg" role="group" aria-label="Lower back">
+                ${[['fine', 'Fine'], ['tight', 'Tight'], ['pain', 'Pain']].map(([value, text]) => `<button type="button" data-back="${value}" class="${kept?.back === value ? 'active' : ''}" aria-pressed="${kept?.back === value}">${text}</button>`).join('')}
+              </div>
+            ` : ''}
+            <div class="error" id="setError">Enter a weight and a whole-number rep count${deadlift ? ', and how your back felt' : ''}.</div>
             <div class="spacer-16"></div>
-            <button class="primary" type="submit">Submit ${type === 'varied' && showToggle ? 'varied' : ''} set ${nextSet}</button>
+            <button class="primary" type="submit">Submit set ${nextSet}</button>
           </form>
           ${log.sets.length ? `
-            ${renderRecordedSets(log)}
+            ${renderRecordedSets(exercise, log)}
             <button class="text-button danger" id="undoSet" style="margin-top:8px">Undo last set</button>
           ` : ''}
         </div>
@@ -1130,23 +1122,17 @@
     function renderRestTimer(exercise, log) {
       const lastSet = log.sets[log.sets.length - 1];
       const nextNumber = log.sets.length + 1;
-      const plan = VARIATIONS[exercise.id] ? ensureSetPlan(exercise, log, nextNumber) : null;
-      const nextType = effectiveType(plan);
       return `
         <div class="card timer-card">
-          <div class="timer-kicker">Set ${log.sets.length} recorded: ${escapeHtml(lastSet.weight)} lb × ${escapeHtml(lastSet.reps)}</div>
+          <div class="timer-kicker">Set ${log.sets.length} recorded: ${escapeHtml(formatWeight(exercise, lastSet.weight))} × ${escapeHtml(lastSet.reps)}</div>
           <div class="timer-circle" id="timerCircle" style="--progress:0%">
             <div>
               <div class="timer-time" id="timerTime">${formatDuration((new Date(log.restEnd).getTime() - Date.now()) / 1000)}</div>
               <div class="timer-next">Rest before set ${nextNumber}</div>
             </div>
           </div>
-          ${differentialOn() && plan ? `
-            <div class="next-plan">
-              <span class="cue-title">Next: ${nextType === 'varied' ? 'varied set' : 'standard set'}</span>
-              ${nextType === 'varied' ? plan.cues.map(cue => `<div>↻ ${escapeHtml(cue)}</div>`).join('') : '<div class="muted">Your usual technique.</div>'}
-            </div>
-          ` : ''}
+          ${renderSuggestion(exercise, suggestSet(exercise, log), 'Next set')}
+          <div class="spacer-16"></div>
           <div class="timer-actions">
             <button class="secondary" id="addThirty">+30 sec</button>
             <button class="primary" id="skipRest">Start next set</button>
@@ -1160,8 +1146,8 @@
         <div class="card complete-card">
           <div class="big-check">✓</div>
           <h2>Exercise complete</h2>
-          <p class="muted">Your sets are saved for the next workout.</p>
-          ${renderRecordedSets(log, 'text-align:left')}
+          ${renderSuggestion(exercise, suggestVisit(exercise), 'Next visit')}
+          ${renderRecordedSets(exercise, log, 'text-align:left')}
           <div class="spacer-16"></div>
           <button class="primary" id="completedBack">Back to exercises</button>
           <button class="text-button danger" id="reopenExercise" style="margin-top:8px">Reopen and edit</button>
@@ -1175,7 +1161,7 @@
           <div class="big-check">✓</div>
           <h2>All ${exercise.sets} sets recorded</h2>
           <p class="muted">Review the sets below, then mark the exercise complete.</p>
-          ${renderRecordedSets(log, 'text-align:left')}
+          ${renderRecordedSets(exercise, log, 'text-align:left')}
           <div class="spacer-16"></div>
           <button class="primary" id="completeExercise">✓ Mark exercise complete</button>
           <button class="text-button danger" id="undoSet" style="margin-top:8px">Undo last set</button>
@@ -1194,12 +1180,6 @@
             <div class="card warmup-note">
               <h2>Today's warm-up</h2>
               <p class="muted">${escapeHtml(exercise.detail)}</p>
-              ${differentialOn() ? `
-                <div class="cue-card" style="margin-top:0">
-                  <span class="cue-title">Warm-up sets: make every rep different</span>
-                  <div class="cue-hint" style="color:var(--text);font-size:14px">Light weight, lots of variety: change grip, pause, speed and foot position from rep to rep. This is the lowest-risk place to experiment.</div>
-                </div>
-              ` : ''}
               ${log.completed ? `
                 <div class="complete-card" style="padding:12px 0 0; margin:0; box-shadow:none; border:0">
                   <div class="big-check">✓</div>
@@ -1228,20 +1208,28 @@
     function renderWorkoutComplete(session) {
       const exerciseLogs = Object.values(session.exercises || {}).filter(log => log.completed);
       const allSets = exerciseLogs.flatMap(log => log.sets || []);
-      const variedCount = allSets.filter(set => setTypeOf(set) === 'varied').length;
+      const lifts = routines[session.routineId].exercises.filter(ex => ex.type !== 'warmup' && session.exercises[ex.id]?.sets?.length);
       return `
         <section class="screen">
           <div class="container completion-hero">
             <div class="big-check">✓</div>
             <div class="eyebrow">Workout saved</div>
             <h1>Done for today</h1>
-            <p class="subhead" style="margin-left:auto;margin-right:auto">These sets will appear as your last workout the next time you open each exercise.</p>
+            <p class="subhead" style="margin-left:auto;margin-right:auto">Your plan for next time is below. It also shows up when you open each exercise.</p>
             <div class="completion-stats">
               <div class="card stat"><strong>${exerciseLogs.length}</strong><span>Exercises</span></div>
               <div class="card stat"><strong>${allSets.length}</strong><span>Working sets</span></div>
-              <div class="card stat"><strong>${variedCount}</strong><span>Varied sets</span></div>
             </div>
             <div class="spacer-16"></div>
+            ${lifts.length ? `
+              <div class="card recent-card">
+                ${lifts.map(exercise => {
+                  const tip = suggestVisit(exercise);
+                  return `<div class="next-row"><div class="row-between"><strong>${escapeHtml(exercise.name)}</strong><span>${escapeHtml(suggestionHeadline(exercise, tip))}</span></div><div class="muted tiny" style="margin-top:3px">${escapeHtml(tip.tag)}</div></div>`;
+                }).join('')}
+              </div>
+              <div class="spacer-16"></div>
+            ` : ''}
             <button class="primary" id="doneWorkout">Return to tracker</button>
           </div>
         </section>
@@ -1250,29 +1238,12 @@
 
     function renderSettingsSheet(context = 'home') {
       const hasActive = !!state.activeSession;
-      const enabled = differentialOn();
-      const level = Number(state.differential?.level) || 1;
       const original = readOriginalData();
       return `
         <div class="modal-backdrop" id="settingsBackdrop">
           <div class="sheet" role="dialog" aria-modal="true" aria-label="Tracker settings">
             <div class="sheet-handle"></div>
             <div class="row-between"><h2>${context === 'session' ? 'Workout options' : 'Tracker settings'}</h2><button class="text-button" id="closeSettings">Done</button></div>
-            <div class="sheet-row">
-              <h3>Differential training</h3>
-              <p class="muted small">When on, set 1 of your main lifts stays standard and the other sets get something to change. Turn it off for a block of standard weeks to compare.</p>
-              <div class="mini-seg" role="group" aria-label="Differential training">
-                <button type="button" data-diff-enabled="on" class="${enabled ? 'active' : ''}">On</button>
-                <button type="button" data-diff-enabled="off" class="${!enabled ? 'active' : ''}">Off</button>
-              </div>
-              ${enabled ? `
-                <div class="setting-label">Things to change per varied set</div>
-                <div class="mini-seg" role="group" aria-label="Things to change per set">
-                  ${[1, 2, 3].map(n => `<button type="button" data-diff-level="${n}" class="${level === n ? 'active' : ''}">${n}</button>`).join('')}
-                </div>
-                <p class="muted tiny" style="margin-bottom:0">Start with 1. Move to 2 or 3 once the changes feel familiar.</p>
-              ` : ''}
-            </div>
             ${original ? `
               <div class="sheet-row">
                 <h3>Original tracker history</h3>
@@ -1367,14 +1338,12 @@
         }
       });
 
-      document.querySelectorAll('[data-set-type]').forEach(button => button.addEventListener('click', () => setPlanType(button.dataset.setType)));
-      document.getElementById('shuffleCue')?.addEventListener('click', shuffleCue);
-      document.getElementById('variationInput')?.addEventListener('input', event => {
-        const log = getActiveExerciseLog(view.exerciseId);
-        if (!log?.pending) return;
-        log.pending.text = event.target.value;
-        saveState();
-      });
+      document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('[data-back]').forEach(other => {
+          other.classList.toggle('active', other === button);
+          other.setAttribute('aria-pressed', String(other === button));
+        });
+      }));
 
       document.getElementById('setForm')?.addEventListener('submit', submitSet);
       document.getElementById('undoSet')?.addEventListener('click', undoLastSet);
@@ -1391,30 +1360,6 @@
       document.getElementById('openSettings')?.addEventListener('click', () => openSettings(view.name === 'session' ? 'session' : 'home'));
     }
 
-    function setPlanType(type) {
-      const exercise = getExercise(view.exerciseId, state.activeSession.routineId);
-      const log = getActiveExerciseLog(view.exerciseId);
-      if (!exercise || !log) return;
-      const plan = ensureSetPlan(exercise, log, log.sets.length + 1);
-      plan.type = type === 'varied' ? 'varied' : 'standard';
-      if (plan.type === 'varied' && !plan.cues?.length) {
-        plan.cues = generateCues(exercise.id, cuesUsedIn(log));
-        plan.text = plan.cues.join(' · ');
-      }
-      saveState();
-      render();
-    }
-
-    function shuffleCue() {
-      const exercise = getExercise(view.exerciseId, state.activeSession.routineId);
-      const log = getActiveExerciseLog(view.exerciseId);
-      if (!exercise || !log?.pending) return;
-      log.pending.cues = generateCues(exercise.id, [...cuesUsedIn(log), ...(log.pending.cues || [])]);
-      log.pending.text = log.pending.cues.join(' · ');
-      saveState();
-      render();
-    }
-
     function startWorkout() {
       const routineId = state.preferredRoutine;
       const selected = selectedExercisesForRoutine(routineId);
@@ -1422,7 +1367,7 @@
       if (state.activeSession && sessionHasProgress(state.activeSession)) archiveSession(state.activeSession, lastActivityIso(state.activeSession));
       const exercises = {};
       selected.forEach(exercise => {
-        exercises[exercise.id] = { exerciseId: exercise.id, sets: [], completed: false, restEnd: null, restDuration: null, warmupEnd: null, pending: null };
+        exercises[exercise.id] = { exerciseId: exercise.id, sets: [], completed: false, restEnd: null, restDuration: null, warmupEnd: null };
       });
       state.activeSession = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
@@ -1469,7 +1414,9 @@
       const error = document.getElementById('setError');
       const weight = Number(weightInput.value);
       const reps = Number(repsInput.value);
-      if (weightInput.value === '' || repsInput.value === '' || !Number.isFinite(weight) || weight < 0 || !Number.isInteger(reps) || reps < 1) {
+      const needsBack = view.exerciseId === DEADLIFT;
+      const back = document.querySelector('[data-back].active')?.dataset.back;
+      if (weightInput.value === '' || repsInput.value === '' || !Number.isFinite(weight) || weight < 0 || !Number.isInteger(reps) || reps < 1 || (needsBack && !back)) {
         error?.classList.add('show');
         return;
       }
@@ -1477,20 +1424,13 @@
       ensureAudioContext();
       const exercise = getExercise(view.exerciseId, state.activeSession.routineId);
       const log = getActiveExerciseLog(view.exerciseId);
-      const plan = log.pending && log.pending.setNumber === log.sets.length + 1 ? log.pending : null;
-      const type = effectiveType(plan);
-      const set = { weight, reps, completedAt: new Date().toISOString(), type };
-      if (type === 'varied') {
-        const typed = document.getElementById('variationInput')?.value?.trim();
-        set.variation = typed || (plan?.cues || []).join(' · ');
-        set.cues = [...(plan?.cues || [])];
-      }
+      const set = { weight, reps, completedAt: new Date().toISOString() };
+      if (needsBack) set.back = back;
       log.sets.push(set);
-      log.pending = null;
       form.dataset.submitted = '1';
       draft = null;
-      if (log.sets.length < exercise.sets) {
-        const duration = state.restPreferences[exercise.id] || exercise.restMax;
+      if (log.sets.length < exercise.sets && !suggestSet(exercise, log).stop) {
+        const duration = restFor(exercise);
         log.restDuration = duration;
         log.restEnd = new Date(Date.now() + duration * 1000).toISOString();
         requestWakeLock();
@@ -1506,14 +1446,7 @@
       const log = getActiveExerciseLog(view.exerciseId);
       if (!log?.sets?.length) return;
       const removed = log.sets.pop();
-      // Put the removed set's plan back so you can redo it as it was.
-      log.pending = {
-        setNumber: log.sets.length + 1,
-        type: setTypeOf(removed),
-        cues: Array.isArray(removed.cues) ? removed.cues : [],
-        text: removed.variation || ''
-      };
-      draft = { exerciseId: view.exerciseId, setNumber: log.sets.length + 1, weight: String(removed.weight ?? ''), reps: String(removed.reps ?? '') };
+      draft = { exerciseId: view.exerciseId, setNumber: log.sets.length + 1, weight: String(removed.weight ?? ''), reps: String(removed.reps ?? ''), back: removed.back };
       const openForm = document.getElementById('setForm');
       if (openForm) openForm.dataset.submitted = '1'; // don't let the redraw overwrite the restored values
       log.completed = false;
@@ -1548,10 +1481,9 @@
     function completeExercise() {
       const log = getActiveExerciseLog(view.exerciseId);
       const exercise = getExercise(view.exerciseId, state.activeSession.routineId);
-      if (!log || log.sets.length < exercise.sets) return;
+      if (!log?.sets.length || (log.sets.length < exercise.sets && !suggestSet(exercise, log).stop)) return;
       log.completed = true;
       log.completedAt = new Date().toISOString();
-      log.pending = null;
       commitExerciseHistory(view.exerciseId, log);
       saveState();
       finishWorkoutIfComplete();
@@ -1623,7 +1555,6 @@
         }
         log.restEnd = null;
         log.restDuration = null;
-        log.pending = null;
       });
       session.completedAt = completedAt;
       state.sessions.push(session);
@@ -1775,26 +1706,6 @@
       document.getElementById('cancelWorkout')?.addEventListener('click', cancelWorkout);
       document.getElementById('resetData')?.addEventListener('click', resetData);
       document.getElementById('copyOriginal')?.addEventListener('click', copyFromOriginal);
-      document.querySelectorAll('[data-diff-enabled]').forEach(button => button.addEventListener('click', () => {
-        state.differential = { ...state.differential, enabled: button.dataset.diffEnabled === 'on' };
-        saveState();
-        render();
-        openSettings(context);
-      }));
-      document.querySelectorAll('[data-diff-level]').forEach(button => button.addEventListener('click', () => {
-        state.differential = { ...state.differential, level: Number(button.dataset.diffLevel) };
-        clearPendingCues();
-        saveState();
-        render();
-        openSettings(context);
-      }));
-    }
-
-    // After changing how many things to vary, re-roll cues that haven't been used yet.
-    function clearPendingCues() {
-      Object.values(state.activeSession?.exercises || {}).forEach(log => {
-        if (log.pending?.type === 'varied') { log.pending.cues = []; log.pending.text = ''; }
-      });
     }
 
     function closeSettings() { document.getElementById('settingsBackdrop')?.remove(); }
@@ -1820,7 +1731,13 @@
           const parsed = JSON.parse(reader.result);
           const imported = parsed.data || parsed;
           if (imported.version !== 1 || !Array.isArray(imported.sessions)) throw new Error('Invalid backup');
-          // Backups from the original tracker work too; they just have no differential settings yet.
+          // Importing replaces what's here, so check first if there is anything to lose.
+          const newest = list => formatDate(list.map(item => item.completedAt).filter(Boolean).sort().pop()) || 'none';
+          if (state.sessions.length && !confirm(`Replace the ${state.sessions.length} workouts here (latest ${newest(state.sessions)}) with ${imported.sessions.length} from this backup (latest ${newest(imported.sessions)})?`)) {
+            event.target.value = '';
+            return;
+          }
+          // Backups from the original tracker work too.
           state = normalizeState({ ...imported, originalImportDecided: true });
           closeStaleWorkout();
           saveState();
